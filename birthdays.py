@@ -47,3 +47,36 @@ def add_birthday_entry(name, birthday):
     :param birthday: Data di nascita (stringa)
     """
     birthdays[name] = birthday
+
+
+def get_leap_year_birthdays():
+    """
+    Ritorna una lista di nomi nati in un anno bisestile usando l'operatore %.
+    """
+    leap_year_names = []
+    for name, date in birthdays.items():
+        # Estraiamo l'anno dalla stringa (ultimi 4 caratteri) e lo rendiamo numero
+        year = int(date.split('/')[-1])
+
+        # Regola del bisestile:
+        if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+            leap_year_names.append(name)
+
+    return leap_year_names
+
+
+import calendar  # Aggiungi questo import in alto
+
+
+def get_leap_year_birthdays_simple():
+    """
+    Ritorna una lista di nomi nati in un anno bisestile usando il modulo calendar.
+    """
+    leap_year_names = []
+    for name, date in birthdays.items():
+        year = int(date.split('/')[-1])
+        # calendar.isleap(year) ritorna True se l'anno è bisestile
+        if calendar.isleap(year):
+            leap_year_names.append(name)
+
+    return leap_year_names
