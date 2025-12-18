@@ -39,3 +39,11 @@ def return_birthday(name):
         print('{}\'s birthday is {}.'.format(name, birthdays[name]))
     else:
         print('Sadly, we don\'t have {}\'s birthday.'.format(name))
+
+def add_birthday_entry(name, birthday):
+    """
+    Aggiunge una nuova voce al dizionario dei compleanni.
+    :param name: Nome della persona (stringa)
+    :param birthday: Data di nascita (stringa)
+    """
+    birthdays[name] = birthday
